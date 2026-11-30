@@ -36,3 +36,17 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Statisch / Node-renderer) — bronwijziging (content + sectietypes synchroon; 80 tests lokaal groen)
 - [ ] Variant B (WordPress) — n.v.t. (nog niet gebouwd)
 - [ ] Variant C (Framework) — n.v.t. (nog niet gebouwd)
+
+## [2026-11-30] - Staging-deploy Variant A (Fase 2, deeltje 3)
+### auteur
+- Vibe (regisseur, via GitHub API).
+### reden
+- Preview-deploy van Variant A naar Cloudflare Pages voor keuring vóór eventuele livegang; geen DNS-mutatie, geen livegang (vaste drie-fasenroute).
+### Gewijzigd
+- Cloudflare Pages-project `grokbot-inrichting-4layers` aangemaakt (production branch `main`); direct-upload deployment `0a8d463a-d383-46ce-814d-7a3f6fcd172d` van de Variant A-build van main `7d89863` (5 pagina's + tokens.css/theme.css + `_headers`, noindex via meta én header).
+- `STATUS.md`: `variants.a.preview_url` naar de staging-URL, `deploy_commit` gevuld, `test_status` uitgebreid met de staging-healthcheck (frontmatter én tabel synchroon).
+- `scripts/validate-governance.mjs`: staging-host opgenomen in ALLOWED_HOSTS (preview-host, geen klantdomein); STATUS-naalden in `scripts/test/validators.test.mjs` mee-gesynchroniseerd.
+### Sync-status naar varianten
+- [x] Variant A (Statisch / Node-renderer) — staging-geverifieerd (healthcheck 30-11-2026: alle routes HTTP 200, byte-identiek aan de lokale build, X-Robots-Tag noindex aanwezig; deploy-id `0a8d463a`)
+- [ ] Variant B (WordPress) — n.v.t. (nog niet gebouwd)
+- [ ] Variant C (Framework) — n.v.t. (nog niet gebouwd)

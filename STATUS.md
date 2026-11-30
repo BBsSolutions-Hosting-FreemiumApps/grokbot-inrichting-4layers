@@ -16,10 +16,10 @@ last_switch:                           # verplicht in te vullen bij elke live-wi
 variants:
   a:
     status: standby                    # standby | live
-    preview_url: "https://a.grokbot-inrichting.example"
-    basis0_commit: "741d7b7ce1652f3399284b686e6fe35b4ca749bd"  # template-baseline: klantkopie van agency-starter-4layers main 741d7b7 (30-11-2026)
-    deploy_commit: "n.v.t. (nog geen preview-deploy)" # preview_url is nog een DNS-neutrale placeholder tot de eerste staging-deploy
-    test_status: "pass 2026-11-30 — node --test, 80 tests (na content-integratie: 56 variant + 24 scripts)"  # lokaal geverifieerd
+    preview_url: "https://grokbot-inrichting-4layers.pages.dev"
+    basis0_commit: "7d89863c4aae783607cc82aea25fe1dee4370497"  # content-integratie op main (30-11-2026) — basis-0 is daarmee doorgevoerd in Variant A
+    deploy_commit: "0a8d463a-d383-46ce-814d-7a3f6fcd172d" # Cloudflare Pages direct-upload staging-deploy (30-11-2026, build van main 7d89863; geen livegang)
+    test_status: "pass 2026-11-30 — node --test, 80 tests (56 variant + 24 scripts); staging-healthcheck pass 2026-11-30 (alle routes 200, byte-identiek aan lokale build, X-Robots-Tag noindex)"  # lokaal én op staging geverifieerd
   b:
     status: standby
     preview_url: "https://staging.grokbot-inrichting.example"
@@ -47,7 +47,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
 | **Basis 0** | Figma + Tokens + Content | `BRON` | `/basis-0/` (intern) |
-| **Variant A** | Statisch / SSG (geen framework, geen server) | `STANDBY` | `https://a.grokbot-inrichting.example` (staging/preview-placeholder) |
+| **Variant A** | Statisch / SSG (geen framework, geen server) | `STANDBY` | `https://grokbot-inrichting-4layers.pages.dev` (staging/preview, noindex) |
 | **Variant B** | WordPress + CrocoBuilder | `STANDBY` | `https://staging.grokbot-inrichting.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status) |
 | **Variant C** | Framework (Next.js / Astro) | `STANDBY` | `https://c.grokbot-inrichting.example` (staging/preview-placeholder) |
 

@@ -1,0 +1,23 @@
+# CODEOWNERS — verplichte review voor kritieke paden
+# Laatste matchende regel geldt. Zie AGENTS.md (sectie 4, Afdwinging).
+#
+# Klantkopie grokbot-inrichting-4layers: @BenjaminSmitBBsS (projecteigenaar)
+# is owner. Een ander account/team vervangt deze verwijzing (verplichte
+# stap bij overdracht — zie MIGRATION.md sectie 4).
+
+# Bron van waarheid — Basis 0 (content, schema's, tokens, Figma-afspraken)
+/basis-0/                 @BenjaminSmitBBsS
+
+# Governance- en statusdocumenten (1-Live-regel, goedkeuringspad, log)
+/AGENTS.md                @BenjaminSmitBBsS
+/STATUS.md                @BenjaminSmitBBsS
+/CHANGELOG.md             @BenjaminSmitBBsS
+/README.md                @BenjaminSmitBBsS
+/MIGRATION.md             @BenjaminSmitBBsS
+
+# CI, workflows, PR-template en dit CODEOWNERS-bestand zelf
+/.github/                 @BenjaminSmitBBsS
+/scripts/                 @BenjaminSmitBBsS
+
+# GitHub Pages-documentatie (enige gepubliceerde map op de Pages-site)
+/docs/                    @BenjaminSmitBBsS

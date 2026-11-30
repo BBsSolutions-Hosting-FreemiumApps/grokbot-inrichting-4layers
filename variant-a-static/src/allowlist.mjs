@@ -7,9 +7,10 @@ export const PUBLIC_TOP_LEVEL_KEYS = ['navigation', 'cta', 'pages'];
 const NAV_FIELDS = ['label', 'slug'];
 const CTA_FIELDS = ['label', 'href'];
 const PAGE_FIELDS = ['id', 'slug', 'title', 'description', 'sections'];
-const ITEM_FIELDS = ['title', 'body'];
+// Ronde 1 design-sync: optionele publieke velden eyebrow (hero) en icon (items) in de whitelist.
+const ITEM_FIELDS = ['title', 'body', 'icon'];
 const SECTION_FIELDS = {
-  hero: ['type', 'heading', 'subheading', 'ctaKey'],
+  hero: ['type', 'eyebrow', 'heading', 'subheading', 'ctaKey'],
   highlights: ['type', 'heading', 'items'],
   'page-header': ['type', 'heading', 'subheading'],
   'contact-block': ['type', 'heading', 'body'],

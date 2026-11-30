@@ -11,15 +11,36 @@
   },
   "navigation": {
     "header": [
-      { "label": "Home", "slug": "/" },
-      { "label": "Werkwijze", "slug": "/werkwijze" },
-      { "label": "Voor wie", "slug": "/voor-wie" },
-      { "label": "Contact", "slug": "/contact" }
+      {
+        "label": "Home",
+        "slug": "/"
+      },
+      {
+        "label": "Werkwijze",
+        "slug": "/werkwijze"
+      },
+      {
+        "label": "Voor wie",
+        "slug": "/voor-wie"
+      },
+      {
+        "label": "Contact",
+        "slug": "/contact"
+      }
     ],
     "footer": [
-      { "label": "Werkwijze", "slug": "/werkwijze" },
-      { "label": "Contact", "slug": "/contact" },
-      { "label": "Privacy", "slug": "/privacy" }
+      {
+        "label": "Werkwijze",
+        "slug": "/werkwijze"
+      },
+      {
+        "label": "Contact",
+        "slug": "/contact"
+      },
+      {
+        "label": "Privacy",
+        "slug": "/privacy"
+      }
     ]
   },
   "cta": {
@@ -41,6 +62,7 @@
       "sections": [
         {
           "type": "hero",
+          "eyebrow": "BBsS Ben Builds Solutions",
           "heading": "Je Grok Bot-account volledig ingericht",
           "subheading": "Ik help je stap voor stap, van het eerste account tot een opzet die voor jou werkt.",
           "ctaKey": "primary"
@@ -51,23 +73,28 @@
           "items": [
             {
               "title": "Account aanmaken en instellen",
-              "body": "Ik help je met het aanmaken van je account en de belangrijkste instellingen."
+              "body": "Ik help je met het aanmaken van je account en de belangrijkste instellingen.",
+              "icon": "👤"
             },
             {
               "title": "Je eerste bots inrichten",
-              "body": "Samen geven we elke bot een duidelijke taak."
+              "body": "Samen geven we elke bot een duidelijke taak.",
+              "icon": "🤖"
             },
             {
               "title": "Koppelingen maken",
-              "body": "Verbind je e-mail, agenda en andere diensten."
+              "body": "Verbind je e-mail, agenda en andere diensten.",
+              "icon": "🔗"
             },
             {
               "title": "Routines instellen",
-              "body": "Laat vaste taken op een schema automatisch uitvoeren."
+              "body": "Laat vaste taken op een schema automatisch uitvoeren.",
+              "icon": "⏱"
             },
             {
               "title": "Uitleg om het zelf te gebruiken",
-              "body": "Zodat je er na afloop zelfstandig mee verder kunt."
+              "body": "Zodat je er na afloop zelfstandig mee verder kunt.",
+              "icon": "🎓"
             }
           ]
         }

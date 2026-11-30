@@ -50,3 +50,20 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Statisch / Node-renderer) — staging-geverifieerd (healthcheck 30-11-2026: alle routes HTTP 200, byte-identiek aan de lokale build, X-Robots-Tag noindex aanwezig; deploy-id `0a8d463a`)
 - [ ] Variant B (WordPress) — n.v.t. (nog niet gebouwd)
 - [ ] Variant C (Framework) — n.v.t. (nog niet gebouwd)
+
+## [2026-11-30] - Ronde 1: design-sync Variant A op het origineel (issue #2)
+### auteur
+- Vibe (regisseur/bouwer, via GitHub API) — opdracht Ben TurnOK: de site er beter uit laten zien, net als het origineel; geen livegang.
+### reden
+- De staging-replica is inhoudelijk gelijk aan grokbot-testsite-1 maar oogt vlak: de hero-eyebrow uit het origineel ontbrak en de thema-opmaak had geen enkel visueel accent. Zelfde playbook als de design-sync-ronde bij de eerdere klantkopie.
+### Gewijzigd
+- `basis-0/content/pages.schema.json`: optioneel veld `eyebrow` op hero-secties en optioneel veld `icon` op highlights-items (union-patroon, additionalProperties false).
+- `basis-0/content/pages.json`: hero-eyebrow "BBsS Ben Builds Solutions" (letterlijk uit het origineel) en een icoon per dienst-item; overige teksten ongewijzigd.
+- `basis-0/tokens/tokens.json` + gegenereerde `tokens.css`: nieuwe tokens `color.actionHover`, `radius.xl`, `shadow.lg`.
+- `variant-a-static/src/theme.css`: eyebrow-stijl, icoon-chips (color-mix op token-kleur), radial-glow in de donkere hero, hover-lifts op kaarten en stappen, cijfer-badges bij de stappen, FAQ-accent-states, focus-visible-outline en prefers-reduced-motion — uitsluitend tokens, geen hardcoded kleuren.
+- `variant-a-static/src/allowlist.mjs` + `render.mjs` + `scripts/validate-content.mjs`: `eyebrow`/`icon` in de publieke whitelist en sectie-validatie, synchroon met het schema.
+- `variant-a-static/test/design.test.mjs`: 4 nieuwe tests (eyebrow-render, chip-render, allowlist-gedrag, theme.css-contract); totaal 84 tests (60 variant + 24 scripts).
+### Sync-status naar varianten
+- [x] Variant A (Statisch / Node-renderer) — bronwijziging (design-sync; volledige suite lokaal groen)
+- [ ] Variant B (WordPress) — n.v.t. (nog niet gebouwd)
+- [ ] Variant C (Framework) — n.v.t. (nog niet gebouwd)

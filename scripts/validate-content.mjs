@@ -86,7 +86,7 @@ if (isMain) {
     steps: ['heading', 'items'],
     faq: ['heading', 'items'],
   };
-  const allowedSectionKeys = new Set(['type', 'heading', 'subheading', 'body', 'ctaKey', 'items']);
+  const allowedSectionKeys = new Set(['type', 'heading', 'subheading', 'body', 'ctaKey', 'items', 'eyebrow']);
   for (const p of pages.pages) {
     for (const f of ['id', 'slug', 'title', 'description', 'sections'])
       if (!(f in p)) fail(`pagina "${p.id ?? '?'}" : verplicht veld "${f}" ontbreekt`);

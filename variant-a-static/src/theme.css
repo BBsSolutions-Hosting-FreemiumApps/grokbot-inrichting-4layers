@@ -4,6 +4,10 @@
  * :root-variabelen (gegenereerd uit tokens.json), zodat Variant B/C geen variant-A-layout erven.
  * Wijzig tokens NOOIT hier — pas basis-0/tokens/tokens.json aan en regenereer tokens.css
  * met: node scripts/generate-tokens-css.mjs
+ *
+ * Ronde 1 design-sync (issue #2): eyebrow, icoon-chips, radial-glow, hover-lifts en
+ * focus-states — trouw aan het bronpalet uit grokbot-testsite-1 (dark/primary-tokens),
+ * afgekleurd via color-mix op tokens (geen hardcoded kleuren).
  */
 
 body {
@@ -15,11 +19,20 @@ body {
   line-height: var(--line-height-base);
 }
 
+/* Focus altijd zichtbaar op toetsenbordnavigatie (origineel: accent-outline) */
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 header {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
   padding: var(--space-4) var(--space-6);
 }
@@ -30,6 +43,19 @@ footer nav {
   gap: var(--space-6);
   max-width: var(--container-max);
   margin: 0 auto;
+}
+
+header nav a {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+header nav a:hover,
+header nav a:focus {
+  color: var(--color-primary);
 }
 
 .hero,
@@ -43,11 +69,37 @@ footer nav {
   padding: var(--space-8) var(--space-6);
 }
 
+/* Donkere hero met subtiel blauwe glow (bronpalet grokbot-testsite-1) */
+.hero {
+  background: var(--color-dark);
+  background-image: radial-gradient(
+    60% 110% at 85% -10%,
+    color-mix(in srgb, var(--color-primary) 32%, transparent),
+    transparent 70%
+  );
+  padding: var(--space-12) var(--space-6);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-on-dark) 75%, transparent);
+}
+
 .hero h1,
 .page-header h1 {
   margin: 0 0 var(--space-4);
   font-size: var(--font-size-2xl);
   line-height: var(--line-height-tight);
+}
+
+.hero h1 {
+  max-width: 34rem;
+  font-size: clamp(var(--font-size-2xl), 5vw, 3.5rem);
+  color: var(--color-bg);
 }
 
 .hero p,
@@ -57,17 +109,8 @@ footer nav {
   color: var(--color-text-muted);
 }
 
-/* Donkere hero en footer (bronpalet grokbot-testsite-1: #0f172a / #e2e8f0) —
-   uitsluitend via de Basis 0-tokens aangebracht. */
-.hero {
-  background: var(--color-dark);
-}
-
-.hero h1 {
-  color: var(--color-bg);
-}
-
 .hero p {
+  max-width: 34rem;
   color: var(--color-on-dark);
 }
 
@@ -76,29 +119,65 @@ footer nav {
   padding: var(--space-3) var(--space-6);
   background: var(--color-primary);
   color: var(--color-primary-contrast);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .cta:hover,
 .cta:focus {
+  background: var(--color-action-hover);
   box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
+/* Sectiekoppen */
 .highlights h2,
-.contact-block h2 {
-  margin: 0 0 var(--space-4);
+.contact-block h2,
+.steps h2,
+.faq h2 {
+  margin: 0 0 var(--space-6);
   font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
 }
 
+/* Diensten: kaartjesraster zoals het origineel, met icoon-chips en hover-lift */
 .highlights ul {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
   gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.highlights li {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.highlights li:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-8) + var(--space-4));
+  height: calc(var(--space-8) + var(--space-4));
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xl);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 
 .highlights h3 {
@@ -112,26 +191,7 @@ footer nav {
   color: var(--color-text-muted);
 }
 
-footer {
-  margin-top: var(--space-12);
-  padding: var(--space-6);
-  background: var(--color-dark);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-on-dark);
-}
-
-footer a {
-  color: var(--color-on-dark);
-}
-
-/* Nieuwe sectietypes steps en faq (Fase 2): genummerd stappenplan met CSS-counters
-   en native details/summary-accordion — geen client-side JS. */
-.steps h2,
-.faq h2 {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-xl);
-}
-
+/* Werkwijze: genummerd stappenplan met badge-cijfers via CSS-counters (geen client-side JS) */
 .steps ol {
   margin: 0;
   padding: 0;
@@ -143,10 +203,17 @@ footer a {
 
 .steps li {
   counter-increment: step;
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-6);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.steps li:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .steps h3 {
@@ -155,8 +222,18 @@ footer a {
 }
 
 .steps h3::before {
-  content: counter(step) ". ";
-  color: var(--color-primary);
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-6) + var(--space-2));
+  height: calc(var(--space-6) + var(--space-2));
+  margin-right: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-size: var(--font-size-sm);
+  vertical-align: middle;
 }
 
 .steps p {
@@ -164,12 +241,20 @@ footer a {
   color: var(--color-text-muted);
 }
 
+/* FAQ: native details/summary met open/hover-accent (geen client-side JS) */
 .faq details {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-3) var(--space-4);
   margin-bottom: var(--space-3);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.faq details:hover,
+.faq details[open] {
+  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border));
+  box-shadow: var(--shadow-sm);
 }
 
 .faq summary {
@@ -182,10 +267,43 @@ footer a {
   color: var(--color-text-muted);
 }
 
+/* Contactpagina: rustige centering met beperkte regelbreedte */
+.contact-block p {
+  max-width: 42rem;
+}
+
+footer {
+  margin-top: var(--space-12);
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-dark);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-on-dark);
+}
+
+footer a {
+  color: var(--color-on-dark);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+footer a:hover,
+footer a:focus {
+  color: color-mix(in srgb, var(--color-on-dark) 70%, transparent);
+}
+
 .debug {
   max-width: var(--container-max);
   margin: var(--space-8) auto;
   padding: var(--space-4) var(--space-6);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
+}
+
+/* Beweging uitschakelbaar voor bezoekers met verminderde beweging */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }

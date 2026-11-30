@@ -64,6 +64,6 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - `variant-a-static/src/allowlist.mjs` + `render.mjs` + `scripts/validate-content.mjs`: `eyebrow`/`icon` in de publieke whitelist en sectie-validatie, synchroon met het schema.
 - `variant-a-static/test/design.test.mjs`: 4 nieuwe tests (eyebrow-render, chip-render, allowlist-gedrag, theme.css-contract); totaal 84 tests (60 variant + 24 scripts).
 ### Sync-status naar varianten
-- [x] Variant A (Statisch / Node-renderer) — bronwijziging (design-sync; volledige suite lokaal groen)
+- [x] Variant A (Statisch / Node-renderer) — staging-geverifieerd (design-sync; volledige suite lokaal groen; healthcheck 30-11-2026 na her-deploy: alle routes 200, byte-identiek aan de lokale build, X-Robots-Tag noindex; deploy-id `46ba8d13`)
 - [ ] Variant B (WordPress) — n.v.t. (nog niet gebouwd)
 - [ ] Variant C (Framework) — n.v.t. (nog niet gebouwd)

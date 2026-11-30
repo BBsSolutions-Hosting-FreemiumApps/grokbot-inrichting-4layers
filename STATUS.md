@@ -17,9 +17,9 @@ variants:
   a:
     status: standby                    # standby | live
     preview_url: "https://grokbot-inrichting-4layers.pages.dev"
-    basis0_commit: "7d89863c4aae783607cc82aea25fe1dee4370497"  # content-integratie op main (30-11-2026) — basis-0 is daarmee doorgevoerd in Variant A
-    deploy_commit: "0a8d463a-d383-46ce-814d-7a3f6fcd172d" # Cloudflare Pages direct-upload staging-deploy (30-11-2026, build van main 7d89863; geen livegang)
-    test_status: "pass 2026-11-30 — node --test, 80 tests (56 variant + 24 scripts); staging-healthcheck pass 2026-11-30 (alle routes 200, byte-identiek aan lokale build, X-Robots-Tag noindex)"  # lokaal én op staging geverifieerd
+    basis0_commit: "02af04b82ed7e24fa079a4128ea03f7d61b85d70"  # Ronde 1 design-sync op main (30-11-2026, issue #2) — basis-0 is daarmee doorgevoerd in Variant A
+    deploy_commit: "46ba8d13-08e4-46de-9345-62050f2f96c3" # Cloudflare Pages direct-upload staging-deploy (30-11-2026, build van main 02af04b; geen livegang)
+    test_status: "pass 2026-11-30 — node --test, 84 tests (60 variant + 24 scripts); staging-healthcheck pass 2026-11-30 na Ronde 1 design-sync (alle routes 200, byte-identiek aan lokale build, X-Robots-Tag noindex)"  # lokaal én op staging geverifieerd
   b:
     status: standby
     preview_url: "https://staging.grokbot-inrichting.example"
@@ -42,7 +42,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.grokbot-inrichting.example` (DNS-neutrale placeholder — in te vullen in de klantkopie)
 - **Actieve LIVE-variant:** geen — kies A, B of C bij de eerste livegang
-- **Laatste sync met Basis 0:** Variant A synchroon t/m de content-integratie (30-11-2026, tests `pass 2026-11-30` — zie frontmatter); B en C: n.v.t. (nog niet gebouwd)
+- **Laatste sync met Basis 0:** Variant A synchroon t/m de Ronde 1 design-sync (30-11-2026, tests `pass 2026-11-30` — zie frontmatter); B en C: n.v.t. (nog niet gebouwd)
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |

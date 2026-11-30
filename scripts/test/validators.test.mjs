@@ -378,3 +378,36 @@ test('e2e validate-governance: CHANGELOG-vrijstelling beperkt — historische pl
   }
 });
 
+// ---------- e2e: nieuwe sectietypes steps/faq (Fase 2 klantkopie grokbot-inrichting-4layers) ----------
+
+test('e2e validate-content: steps-sectie zonder items → exit 1 (verplicht veld)', () => {
+  const dir = makeFixture((d) => {
+    const pages = JSON.parse(read(d, 'basis-0/content/pages.json'));
+    const steps = pages.pages[1].sections.find((s) => s.type === 'steps');
+    delete steps.items;
+    write(d, 'basis-0/content/pages.json', JSON.stringify(pages, null, 2));
+  });
+  try {
+    const r = runScript(dir, 'validate-content.mjs');
+    assert.equal(r.code, 1);
+    assert.match(r.out, /sectie "steps" mist verplicht veld "items"/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('e2e validate-content: faq-sectie zonder heading → exit 1 (verplicht veld)', () => {
+  const dir = makeFixture((d) => {
+    const pages = JSON.parse(read(d, 'basis-0/content/pages.json'));
+    const faq = pages.pages[2].sections.find((s) => s.type === 'faq');
+    delete faq.heading;
+    write(d, 'basis-0/content/pages.json', JSON.stringify(pages, null, 2));
+  });
+  try {
+    const r = runScript(dir, 'validate-content.mjs');
+    assert.equal(r.code, 1);
+    assert.match(r.out, /sectie "faq" mist verplicht veld "heading"/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

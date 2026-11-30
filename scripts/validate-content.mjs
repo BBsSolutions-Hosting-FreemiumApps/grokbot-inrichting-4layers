@@ -83,6 +83,8 @@ if (isMain) {
     highlights: ['heading', 'items'],
     'page-header': ['heading', 'subheading'],
     'contact-block': ['heading', 'body'],
+    steps: ['heading', 'items'],
+    faq: ['heading', 'items'],
   };
   const allowedSectionKeys = new Set(['type', 'heading', 'subheading', 'body', 'ctaKey', 'items']);
   for (const p of pages.pages) {

@@ -12,102 +12,154 @@
   "navigation": {
     "header": [
       { "label": "Home", "slug": "/" },
-      { "label": "Diensten", "slug": "/diensten" },
-      { "label": "Over ons", "slug": "/over-ons" },
+      { "label": "Werkwijze", "slug": "/werkwijze" },
+      { "label": "Voor wie", "slug": "/voor-wie" },
       { "label": "Contact", "slug": "/contact" }
     ],
     "footer": [
-      { "label": "Diensten", "slug": "/diensten" },
+      { "label": "Werkwijze", "slug": "/werkwijze" },
       { "label": "Contact", "slug": "/contact" },
       { "label": "Privacy", "slug": "/privacy" }
     ]
   },
   "cta": {
     "primary": {
-      "label": "Plan een kennismaking",
+      "label": "Neem contact op",
       "href": "/contact"
     },
     "secondary": {
-      "label": "Bekijk diensten",
-      "href": "/diensten"
+      "label": "Zo werkt het",
+      "href": "/werkwijze"
     }
   },
   "pages": [
     {
       "id": "home",
       "slug": "/",
-      "title": "[Klantnaam] — Heldere oplossingen die direct werken",
-      "description": "Kernomschrijving van het aanbod, de doelgroep en het belangrijkste resultaat voor de klant.",
+      "title": "Grok Bot-account volledig laten inrichten | BBsS Ben Builds Solutions",
+      "description": "Persoonlijke hulp bij het volledig opzetten van je Grok Bot-account, stap voor stap, door Benjamin Smit van BBsS Ben Builds Solutions.",
       "sections": [
         {
           "type": "hero",
-          "heading": "Sterke hoofdtitel voor de klant",
-          "subheading": "Korte ondersteunende zin over wat de klant krijgt en waarom het relevant is.",
+          "heading": "Je Grok Bot-account volledig ingericht",
+          "subheading": "Ik help je stap voor stap, van het eerste account tot een opzet die voor jou werkt.",
           "ctaKey": "primary"
         },
         {
           "type": "highlights",
-          "heading": "Belangrijkste voordelen",
+          "heading": "Wat ik voor je doe",
           "items": [
             {
-              "title": "Voordeel 1",
-              "body": "Korte, concrete toelichting op het eerste kernpunt."
+              "title": "Account aanmaken en instellen",
+              "body": "Ik help je met het aanmaken van je account en de belangrijkste instellingen."
             },
             {
-              "title": "Voordeel 2",
-              "body": "Korte, concrete toelichting op het tweede kernpunt."
+              "title": "Je eerste bots inrichten",
+              "body": "Samen geven we elke bot een duidelijke taak."
             },
             {
-              "title": "Voordeel 3",
-              "body": "Korte, concrete toelichting op het derde kernpunt."
+              "title": "Koppelingen maken",
+              "body": "Verbind je e-mail, agenda en andere diensten."
+            },
+            {
+              "title": "Routines instellen",
+              "body": "Laat vaste taken op een schema automatisch uitvoeren."
+            },
+            {
+              "title": "Uitleg om het zelf te gebruiken",
+              "body": "Zodat je er na afloop zelfstandig mee verder kunt."
             }
           ]
         }
       ]
     },
     {
-      "id": "diensten",
-      "slug": "/diensten",
-      "title": "Diensten — [Klantnaam]",
-      "description": "Overzicht van de belangrijkste diensten en werkwijze.",
+      "id": "werkwijze",
+      "slug": "/werkwijze",
+      "title": "Zo werkt het | BBsS Ben Builds Solutions",
+      "description": "Van kennismaking tot nazorg: zo verloopt het inrichten van je Grok Bot-account, in vier stappen.",
       "sections": [
         {
           "type": "page-header",
-          "heading": "Onze diensten",
-          "subheading": "Duidelijke opbouw die makkelijk te mappen is naar blokken, secties of componenten."
+          "heading": "Zo werkt het",
+          "subheading": "Van kennismaking tot nazorg, in vier duidelijke stappen."
+        },
+        {
+          "type": "steps",
+          "heading": "De vier stappen",
+          "items": [
+            {
+              "title": "Kennismaking",
+              "body": "We bespreken wat je wilt bereiken."
+            },
+            {
+              "title": "Inrichten",
+              "body": "Ik zet je account, bots en koppelingen op."
+            },
+            {
+              "title": "Samen testen",
+              "body": "We lopen alles samen door en passen aan waar nodig."
+            },
+            {
+              "title": "Nazorg",
+              "body": "Ik blijf beschikbaar voor vragen na de oplevering."
+            }
+          ]
         }
       ]
     },
     {
-      "id": "over-ons",
-      "slug": "/over-ons",
-      "title": "Over ons — [Klantnaam]",
-      "description": "Korte introductie van het team, de werkwijze en de achtergrond van het bedrijf.",
+      "id": "voor-wie",
+      "slug": "/voor-wie",
+      "title": "Voor wie | BBsS Ben Builds Solutions",
+      "description": "Voor wie deze onafhankelijke inrichtingsdienst bedoeld is, plus antwoorden op veelgestelde vragen.",
       "sections": [
         {
           "type": "page-header",
-          "heading": "Over ons",
-          "subheading": "Korte introductie van het team en de werkwijze."
+          "heading": "Voor wie",
+          "subheading": "Voor ondernemers, zzp'ers en particulieren die tijd willen besparen, maar geen zin hebben om alles zelf uit te zoeken."
+        },
+        {
+          "type": "faq",
+          "heading": "Veelgestelde vragen",
+          "items": [
+            {
+              "title": "Heb ik technische kennis nodig?",
+              "body": "Nee, ik leg alles in begrijpelijke taal uit."
+            },
+            {
+              "title": "Wat heb ik nodig om te starten?",
+              "body": "Een apparaat met internet en de diensten die je wilt koppelen."
+            },
+            {
+              "title": "Kan ik het daarna zelf beheren?",
+              "body": "Ja, uitleg hoort bij de hulp zodat je zelfstandig verder kunt."
+            },
+            {
+              "title": "Is deze dienst van Grok Bot zelf?",
+              "body": "Nee, dit is een onafhankelijke dienst."
+            }
+          ]
         }
       ]
     },
     {
       "id": "contact",
       "slug": "/contact",
-      "title": "Contact — [Klantnaam]",
-      "description": "Neem direct contact op voor vragen of een vrijblijvend gesprek.",
+      "title": "Contact | BBsS Ben Builds Solutions",
+      "description": "Neem contact op voor hulp bij het volledig inrichten van je Grok Bot-account.",
       "sections": [
         {
           "type": "contact-block",
-          "heading": "Direct contact",
-          "body": "Vul het formulier in of neem rechtstreeks contact op via de bekende kanalen."
+          "heading": "Contact",
+          "body": "Mail je vraag of wens naar bensmit2027@bbss.pro en we plannen een kennismaking. Onafhankelijke dienstverlening; niet verbonden aan Grok Bot."
         }
       ]
     },
     {
       "id": "privacy",
       "slug": "/privacy",
-      "title": "Privacy — [Klantnaam]",
+      "title": "Privacy | BBsS Ben Builds Solutions",
       "description": "Privacyverklaring en informatie over de verwerking van persoonsgegevens.",
       "sections": [
         {

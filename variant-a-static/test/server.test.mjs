@@ -56,7 +56,7 @@ test('staging zonder auth → 401 + X-Robots-Tag noindex', async () => {
 });
 
 test('staging met auth → 200, X-Robots-Tag noindex én meta-robots in head', async () => {
-  const res = await call('/diensten', STAGING, { authorization: BASIC });
+  const res = await call('/werkwijze', STAGING, { authorization: BASIC });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
   const body = await res.text();
@@ -241,7 +241,7 @@ test('auth-actieve staging: 401, pagina (200), debug (200) en API dragen private
   assert.equal(res401.headers.get('cache-control'), 'private, no-store');
   assert.equal(res401.headers.get('vary'), 'Authorization');
 
-  const resPage = await call('/diensten', STAGING, { authorization: BASIC });
+  const resPage = await call('/werkwijze', STAGING, { authorization: BASIC });
   assert.equal(resPage.status, 200);
   assert.equal(resPage.headers.get('cache-control'), 'private, no-store');
   assert.equal(resPage.headers.get('vary'), 'Authorization');
@@ -281,7 +281,7 @@ test('onbekende ctaKey in een hero-sectie → fail-fast: server 404 (geen fallba
   const res = await call('/', PROD, {}, { source: bad });
   assert.equal(res.status, 404, 'onbekende ctaKey moet fail-fast 404 geven');
   const body = await res.text();
-  assert.ok(!body.includes('Plan een kennismaking'), 'fallback naar primary-cta lekt alsnog');
+  assert.ok(!body.includes('Neem contact op'), 'fallback naar primary-cta lekt alsnog');
 });
 
 test('renderPage gooit bij onbekende ctaKey (fail-fast in de renderer zelf)', async () => {

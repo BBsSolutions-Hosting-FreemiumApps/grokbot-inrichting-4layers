@@ -19,7 +19,7 @@ variants:
     preview_url: "https://a.grokbot-inrichting.example"
     basis0_commit: "741d7b7ce1652f3399284b686e6fe35b4ca749bd"  # template-baseline: klantkopie van agency-starter-4layers main 741d7b7 (30-11-2026)
     deploy_commit: "n.v.t. (nog geen preview-deploy)" # preview_url is nog een DNS-neutrale placeholder tot de eerste staging-deploy
-    test_status: "pass 2026-11-30 — node --test, 72 tests (klantkopie-baseline, template-main 741d7b7)"  # lokaal geverifieerd bij de baseline
+    test_status: "pass 2026-11-30 — node --test, 80 tests (na content-integratie: 56 variant + 24 scripts)"  # lokaal geverifieerd
   b:
     status: standby
     preview_url: "https://staging.grokbot-inrichting.example"
@@ -42,7 +42,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.grokbot-inrichting.example` (DNS-neutrale placeholder — in te vullen in de klantkopie)
 - **Actieve LIVE-variant:** geen — kies A, B of C bij de eerste livegang
-- **Laatste sync met Basis 0:** Variant A synchroon t/m `cfbdd83` (Ronde 5, tests `pass 2026-11-28` — zie frontmatter); B en C: n.v.t. (nog niet gebouwd)
+- **Laatste sync met Basis 0:** Variant A synchroon t/m de content-integratie (30-11-2026, tests `pass 2026-11-30` — zie frontmatter); B en C: n.v.t. (nog niet gebouwd)
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |

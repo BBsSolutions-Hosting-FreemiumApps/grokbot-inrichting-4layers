@@ -35,7 +35,9 @@ footer nav {
 .hero,
 .highlights,
 .page-header,
-.contact-block {
+.contact-block,
+.steps,
+.faq {
   max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--space-8) var(--space-6);
@@ -53,6 +55,20 @@ footer nav {
   margin: 0 0 var(--space-6);
   font-size: var(--font-size-lg);
   color: var(--color-text-muted);
+}
+
+/* Donkere hero en footer (bronpalet grokbot-testsite-1: #0f172a / #e2e8f0) —
+   uitsluitend via de Basis 0-tokens aangebracht. */
+.hero {
+  background: var(--color-dark);
+}
+
+.hero h1 {
+  color: var(--color-bg);
+}
+
+.hero p {
+  color: var(--color-on-dark);
 }
 
 .cta {
@@ -99,8 +115,71 @@ footer nav {
 footer {
   margin-top: var(--space-12);
   padding: var(--space-6);
-  background: var(--color-surface);
+  background: var(--color-dark);
   border-top: 1px solid var(--color-border);
+  color: var(--color-on-dark);
+}
+
+footer a {
+  color: var(--color-on-dark);
+}
+
+/* Nieuwe sectietypes steps en faq (Fase 2): genummerd stappenplan met CSS-counters
+   en native details/summary-accordion — geen client-side JS. */
+.steps h2,
+.faq h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-xl);
+}
+
+.steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-4);
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+}
+
+.steps h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.steps h3::before {
+  content: counter(step) ". ";
+  color: var(--color-primary);
+}
+
+.steps p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.faq details {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq details p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
 }
 
 .debug {

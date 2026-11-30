@@ -19,3 +19,20 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Statisch / Node-renderer) — documentatie-sync (baseline 30-11-2026; volledige suite lokaal groen)
 - [ ] Variant B (WordPress) — n.v.t. (nog niet gebouwd)
 - [ ] Variant C (Framework) — n.v.t. (nog niet gebouwd)
+
+## [2026-11-30] - Content-integratie Grok Bot Inrichting (Fase 2, deeltje 2)
+### auteur
+- Vibe (regisseur, via GitHub API).
+### reden
+- Content uit grokbot-testsite-1 letterlijk overnemen in Basis 0 en renderen via Variant A, met twee nieuwe sectietypes (steps, faq) volgens het union-patroon.
+### Gewijzigd
+- `basis-0/content/pages.json`: alle teksten letterlijk uit grokbot-testsite-1 main `1a52430` (hero, diensten als highlights, werkwijze als steps, voor-wie, faq, contact); contactblok gevuld met het mailadres van de projecteigenaar (keuze 30-11, zie pages.json).
+- `basis-0/content/pages.schema.json`: sectietypes steps en faq toegevoegd (enum + verplichte heading/items; items title/body; additionalProperties false).
+- `variant-a-static/src/render.mjs`, `allowlist.mjs`, `theme.css`: cases steps (genummerde `<ol>` via CSS-counters) en faq (native details/summary, geen client-side JS); thema uitsluitend op tokens.
+- `basis-0/tokens/tokens.json` + gegenereerde `tokens.css`: bronpalet overgenomen (surface #f1f5f9, ink #1e293b, muted #475569, border #cbd5e1, dark #0f172a, onDark #e2e8f0, containerMax 960px); donkere hero/footer via tokens.
+- `scripts/validate-content.mjs`: verplichte velden steps/faq. Tests: `content.test.mjs` (6 nieuwe), build/server-testnaalden, `validators.test.mjs` e2e steps/faq (2 nieuwe). Totaal 80 tests.
+- Bewust niet overgenomen: alle client-side JS van de vibe-uitbreidingsbranch (typ-animatie, simulator, chatdemo, canvas-video, scroll-spy, FAQ-zoek, mobiel menu) — past niet in Variant A; eventueel later een C3-keuze (React + Vite).
+### Sync-status naar varianten
+- [x] Variant A (Statisch / Node-renderer) — bronwijziging (content + sectietypes synchroon; 80 tests lokaal groen)
+- [ ] Variant B (WordPress) — n.v.t. (nog niet gebouwd)
+- [ ] Variant C (Framework) — n.v.t. (nog niet gebouwd)

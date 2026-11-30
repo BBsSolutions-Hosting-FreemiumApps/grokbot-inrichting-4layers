@@ -14,7 +14,7 @@ const testDir = dirname(fileURLToPath(import.meta.url));
 const variantRoot = resolve(testDir, '..');
 const repoRoot = resolve(variantRoot, '..');
 
-const SLUGS = ['/', '/diensten', '/over-ons', '/contact', '/privacy'];
+const SLUGS = ['/', '/werkwijze', '/voor-wie', '/contact', '/privacy'];
 
 test('build genereert per pagina index.html met noindex meta, plus _headers en tokens.css', () => {
   const out = join(tmpdir(), `variant-a-build-${process.pid}`);

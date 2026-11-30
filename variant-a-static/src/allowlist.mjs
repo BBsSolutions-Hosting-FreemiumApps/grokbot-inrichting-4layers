@@ -13,6 +13,8 @@ const SECTION_FIELDS = {
   highlights: ['type', 'heading', 'items'],
   'page-header': ['type', 'heading', 'subheading'],
   'contact-block': ['type', 'heading', 'body'],
+  steps: ['type', 'heading', 'items'],
+  faq: ['type', 'heading', 'items'],
 };
 
 const pick = (obj, fields) => {

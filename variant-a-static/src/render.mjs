@@ -39,6 +39,18 @@ const renderSection = (s, cta) => {
   <h2>${escapeHtml(s.heading)}</h2>
   <p>${escapeHtml(s.body)}</p>
 </section>`;
+    case 'steps':
+      return `<section class="steps">
+  <h2>${escapeHtml(s.heading)}</h2>
+  <ol>
+    ${(s.items ?? []).map((i) => `    <li><h3>${escapeHtml(i.title)}</h3><p>${escapeHtml(i.body)}</p></li>`).join('\n')}
+  </ol>
+</section>`;
+    case 'faq':
+      return `<section class="faq">
+  <h2>${escapeHtml(s.heading)}</h2>
+  ${(s.items ?? []).map((i) => `  <details><summary>${escapeHtml(i.title)}</summary><p>${escapeHtml(i.body)}</p></details>`).join('\n')}
+</section>`;
     default:
       throw new Error(`onbekend sectietype "${s?.type}" — uitbreiden in pages.schema.json`);
   }
